@@ -1,0 +1,151 @@
+% Adapted from template.tex provided with moderncv
+% NOTE: Check back there for interesting/useful formatting tools.
+
+
+\documentclass[11pt,letterpaper,roman]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% moderncv themes
+\PassOptionsToPackage{details}{moderncvheadii}     % print contact details under the name (casual style otherwise puts them in the footer)
+\moderncvstyle{casual}                             % style options are 'casual' (default), 'classic', 'banking', 'oldstyle' and 'fancy'
+\renewcommand*{\emailsymbol}{}                             % clear symbol
+\renewcommand*{\homepagesymbol}{}                             % clear symbol
+\renewcommand*{\githubsocialsymbol}{}                             % clear symbol
+\renewcommand*{\linkedinsocialsymbol}{}                             % clear symbol
+\moderncvcolor{burgundy}                               % color options 'black', 'blue' (default), 'burgundy', 'green', 'grey', 'orange', 'purple' and 'red'
+\renewcommand*{\makecvfoot}{}                      % contact details are in the header, so keep them out of the footer
+\newcommand*{\tbd}[1]{\textcolor{red}{[#1]}}       % unconfirmed detail; resolve all before sending
+\renewcommand*{\recomputecvheadlengths}{%          % wrap the contact details two per line
+  \setlength{\makeheaddetailswidth}{0.7\textwidth}%
+  \setlength{\quotewidth}{0.65\textwidth}}
+% Custom head: contact details flush left beside the name, then the rule, then a one-line summary
+% (set with \title below). Replaces the casual style's head, which stacks the details under the name.
+\makeatletter
+\renewcommand*{\makecvhead}{%
+  \recomputecvlengths%
+  \noindent%
+  {\namefont\ifx\@firstname\@empty\else{\color{color2!50}\@firstname}~\fi{\color{color2}\@lastname}}%
+  \hfill%
+  \begin{minipage}[b]{0.6\textwidth}%
+    \@righttrue%                                    % flush the details right
+    \setlength{\makeheaddetailswidth}{\linewidth}%  % two per line
+    \addressfont\color{color2}%
+    \ifthenelse{\isundefined{\@email}}{}{\addtomakeheaddetails{\emailsymbol\emaillink{\@email}}}%
+    \ifthenelse{\isundefined{\@homepage}}{}{\addtomakeheaddetails{\homepagesymbol\httpslink{\@homepage}}}%
+    \collectionloop{socials}{\addtomakeheaddetails{\csname\collectionloopkey socialsymbol\endcsname\collectionloopitem}}%
+    \flushmakeheaddetails%
+  \end{minipage}\\[-.35em]%
+  {\color{color2!50}\rule{\textwidth}{.25ex}}%
+  \ifthenelse{\equal{\@title}{}}{}{\\[.4em]\null\titlestyle{\@title}}%
+  \\[2.5em]%
+  \par}
+\renewcommand*{\titlefont}{\normalsize\mdseries\slshape}  % summary line size
+\makeatother
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+%%%%%%
+% % Fix issue of Gitlab favicon not showing up
+% % https://tex.stackexchange.com/a/559417
+% \usepackage{fontawesome}
+% \providecommand*{\gitlabsocialsymbol}{}
+% \renewcommand*{\gitlabsocialsymbol}{{\scriptsize\faGitlab}~}
+%%%%%%
+
+\newcommand{\mytilde}{\hbox{$\scriptstyle\mathtt{\sim}$}}
+
+% biblatex is off: the publications are typed in by hand below so each entry fits in two lines.
+% To go back to cv.bib, uncomment these lines and restore the \printbibliography calls.
+%\usepackage[backend=biber,style=authoryear,refsection=section,maxbibnames=99,maxcitenames=99,sorting=ydnt,doi=false,isbn=false,url=false]{biblatex}
+%\addbibresource{cv.bib}
+%% keep resume bibliography entries compact
+%\AtEveryBibitem{\clearlist{publisher}\clearlist{location}\clearlist{organization}\clearfield{pages}}
+%\setlength{\bibitemsep}{0.5em}                     % space between bibliography entries
+
+% character encoding
+%\usepackage[utf8]{inputenc}                       % if you are not using xelatex ou lualatex, replace by the encoding you are using
+%\usepackage{CJKutf8}                              % if you need to use CJK to typeset your resume in Chinese, Japanese or Korean
+
+% adjust the page margins
+\usepackage[top=0.5in,bottom=0.5in,left=0.6in,right=0.6in]{geometry}  % was scale=0.8 (about 0.85in sides); needed to fit one page
+\usepackage{needspace}                             % keep an entry's title lines with its bullets across page breaks
+\setlength{\hintscolumnwidth}{2.27cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvheadnamewidth}{10cm}            % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+
+% personal data
+\name{}{\textbf{Bryant J. Curto}}
+\title{PhD student in formal verification of distributed systems, down to their Go code; former back-end R\&D engineer}  % one-line summary under the rule
+%\born{4 July 1776}                                 % optional, remove / comment the line if not wanted
+%\address{street and number}{postcode city}{country}% optional, remove / comment the line if not wanted; the "postcode city" and "country" arguments can be omitted or provided empty
+\homepage{www.bryantcurto.com}                         % optional, remove / comment the line if not wanted
+\email{curto.b@northeastern.edu}                               % optional, remove / comment the line if not wanted
+% \phone[mobile]{+1~(617)~991-8397}                   % optional, remove / comment the line if not wanted; the optional "type" of the phone can be "mobile" (default), "fixed" or "fax"
+% Social icons (URLs spelled out, since readers may not recognize the icons)
+\social[github][github.com/bryantcurto]{github.com/bryantcurto}                              % optional, remove / comment the line if not wanted
+\social[linkedin][www.linkedin.com/in/bryantcurto]{linkedin.com/in/bryantcurto}                        % optional, remove / comment the line if not wanted
+%\social[twitter]{jdoe}                             % optional, remove / comment the line if not wanted
+% \social[gitlab][gitlab.uwaterloo.ca/bcurto]{bcurto}                              % optional, remove / comment the line if not wanted
+%\social[stackoverflow]{0000000/johndoe}            % optional, remove / comment the line if not wanted
+%\social[bitbucket]{jdoe}                           % optional, remove / comment the line if not wanted
+%\social[researchgate]{jdoe}                        % optional, remove / comment the line if not wanted
+%\social[researcherid]{jdoe}                        % optional, remove / comment the line if not wanted
+%\social[googlescholar]{googlescholarid}            % optional, remove / comment the line if not wanted
+
+
+%\extrainfo{additional information}                 % optional, remove / comment the line if not wanted
+%\photo[64pt][0.4pt]{picture}                       % optional, remove / comment the line if not wanted; '64pt' is the height the picture must be resized to, 0.4pt is the thickness of the frame around it (put it to 0pt for no frame) and 'picture' is the name of the picture file
+%\quote{}                                 % optional, remove / comment the line if not wanted
+
+%----------------------------------------------------------------------------------
+%            content
+%----------------------------------------------------------------------------------
+\begin{document}
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+\vspace*{-13mm}
+
+\section{Education}
+\cventry{2022--present}{PhD in Computer Science}{Northeastern University}{}{graduation 06/28; 4.0/4.0 GPA}{}
+\cventry{2020--2022}{MMath in Computer Science}{University of Waterloo}{}{95.75/100.00 GPA}{}
+\cventry{2014--2018}{BA CS (Honors) \& BA Math}{New York University}{}{Summa Cum Laude; Phi Beta Kappa}{}
+
+\section{Experience}
+\cventry{2022--present}{PhD Research Assistant}{Northeastern University}{Boston, MA}{}{
+\begin{itemize}
+\item Lead 4 PhD and master's students developing \textbf{Mosaic} (in-progress work), a Rocq framework verifying \textbf{Go implementations} of weakly consistent storage (reads may be stale).
+\item Built and verified \textbf{three Go storage systems} with different architectures (MOStore, Eiger, Causal Memory) and a \textbf{social media app} composing heterogeneous stores (\mytilde{}2,500 lines of Go, \mytilde{}40,000 Rocq).
+\item Benchmarked MOStore: comparable to unverified Redis and \textbf{21\hspace{-0.1em}$\times$\hspace{0.2em}the throughput} of verified Chapar.
+\item Uncovered implementation bugs that violated safety and liveness (e.g., replicas failing to gossip writes, violating convergence) or hurt performance.
+\item Modeled \textbf{16 consistency levels} (e.g., eventual, causal) so that stronger levels reuse the proofs of weaker ones: each added level costs on average \textbf{13.7\%} of the lines of spec and proof for eventual.
+\item Designed \textbf{liveness proofs} in linear temporal logic (LTL) for convergence (replicas progress toward the same state) and availability (each client eventually gets a response), and directed their implementation.
+\item Used Claude to write the separation-logic (Iris) proofs linking the Go code to Mosaic, each \mbox{machine-checked} by Rocq and reviewed by a collaborator.
+\end{itemize}}
+\cventry{2020--2022}{Master's Research Assistant}{University of Waterloo}{Waterloo, ON}{}{
+\begin{itemize}
+\item Built Accessprof, a perf-based profiler that predicts when moving a function's execution to another CPU core improves data locality; raised Apache HTTP server throughput by up to \textbf{11\%}.
+\end{itemize}}
+\needspace{4\baselineskip}
+\cventry{2017--2018}{Back-End R\&D Assistant (Summer 2017, Spring 2018) \&}{}{}{}{}
+\cventry[0em]{2018--2020}{Back-End R\&D Engineer}{Geopipe, Inc. (acquired by NBCUniversal)}{New York, NY}{}{
+\begin{itemize}
+\item Developed the pipeline behind Geopipe's 3D city models, generated from LIDAR, satellite imagery, and OpenStreetMap data and licensed to game, simulation, and architecture customers.
+\item Wrote \textbf{\mytilde{}200K lines} of the pipeline's C++ core (data ingestion; procedural generation of buildings, terrain, and decorations); provisioned and managed its AWS and Google Cloud servers.
+\item Prototyped ML methods predicting building details from raw data (NSF SBIR-funded R\&D).
+\item Co-invented a way to infer objects from aerial imagery (U.S. patent application, \textbf{first inventor}).
+\item Led 8 co-op interns, assigning and reviewing their work.
+\end{itemize}}
+\cventry{2016--2018}{Undergraduate Researcher}{New York University}{New York, NY}{}{
+\begin{itemize}
+\item Built a Spectre-based attack that leaks a program's memory layout, defeating ASLR (honors thesis).
+\end{itemize}}
+
+\section{Peer-Reviewed Publications}
+\cvitem{PLOS '25}{\small\textit{Compositional Model-Driven Verification of Weakly Consistent Distributed Systems.} \textbf{Bryant J. Curto}, Jeonghyeon Kim, Alan Wang, Gijung Im, Jieung Kim, Jeehoon Kang, Ji-Yong Shin.}
+\cvitem{DSN '25}{\small\textit{ReCraft: Self-Contained Split, Merge, and Membership Change of Raft Protocol.} Kezhi Xiong, Soonwon Moon, Joshua H. Kang, \textbf{Bryant Curto}, Jieung Kim, Ji-Yong Shin.}
+
+\section{Skills}
+\cvitem{Programming:}{Rocq (Coq), Go, Python, C++, C, Bash}
+\cvitem{Verification:}{Interactive theorem proving (Rocq), LTS, refinement, LTL, compositional verification, Goose}
+\cvitem{Tools:}{Linux, Git, perf, GDB/LLDB, AWS, Google Cloud, AI-assisted verification (Claude)}
+\cvitem{Talks:}{PLOS '25 (Seoul); New England Systems Verification Day ('24, '25) and Systems Day ('25, '26)}
+
+\end{document}
