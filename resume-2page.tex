@@ -88,7 +88,7 @@
 
 \section{Summary}
 \cvitem{}{PhD student in distributed systems and formal verification.
-Builds replicated storage systems in Go proven correct in Rocq (Coq), some of which perform comparably to unverified Redis.
+Builds replicated storage systems in Go proven correct in Rocq (Coq), performing comparably to unverified Redis.
 Previously a back-end R\&D engineer at Geopipe (2018--2020), developing its commercial 3D city-modeling pipeline in C++.}
 
 \section{Education}
@@ -103,11 +103,11 @@ Expected graduation: 06/28; 4.0/4.0 GPA; Advisor: Ji-Yong Shin}
 \cventry{2022--present}{PhD Research Assistant}{Northeastern University}{Boston, MA}{}{
 \begin{itemize}
 \item Lead 4 PhD and master's students building \textbf{Mosaic} (in-progress work), a Rocq framework for proving that Go implementations of weakly consistent (e.g., eventual, causal) replicated storage systems are safe (never violate their consistency model) and live (replicas converge; every request eventually gets a response). Extends our PLOS '25 work beyond safety.
-\item Implemented and verified \textbf{3 replicated storage systems in Go} with different architectures (MOStore and implementations of the published Eiger and Causal Memory designs) and \textbf{a social-media application in Go} built on stores with different consistency levels (\mytilde{}2.5K lines of Go, \mytilde{}40K lines of Rocq). MOStore performs comparably to unverified Redis and achieves \textbf{21\hspace{-0.1em}$\times$\hspace{0.2em}the throughput} of Chapar, an earlier verified key-value store.
-\item Designed reusable specifications and proofs for 16 consistency models, where stronger models compose from weaker ones (e.g., causal from the session guarantees); each added model requires, on average, only an additional \textbf{13.7\% of the spec and proof} for eventual consistency.
+\item Implemented and verified \textbf{4 replicated storage systems in Go} with different architectures (MOStore and implementations of the published Eiger, Causal Memory, and NuKV designs) and \textbf{a social-media application in Go} built on stores with different consistency levels (\mytilde{}4.5K lines of Go, \mytilde{}80K lines of Rocq). MOStore performs comparably to unverified Redis and achieves \textbf{21\hspace{-0.1em}$\times$\hspace{0.2em}the throughput} of Chapar, an earlier verified key-value store.
+\item Devised and prototyped an approach to the separation-logic (Iris) proofs linking the Go code to Mosaic, reducing the proof-to-code ratio by 70\% relative to the prior approach. Used Claude to write the proofs, all machine-checked by Rocq.
+\item Designed reusable specifications and proofs for 16 consistency models, where stronger models compose from weaker ones (e.g., causal from the session guarantees); each added model requires, on average, only an additional \textbf{5.4\% of the lines of spec and proof} for eventual consistency.
 \item Designed and directed the LTL-based liveness reasoning for convergence and availability.
 \item Verification exposed several bugs in our Go code that violated safety or liveness (e.g., replicas failing to gossip writes, breaking convergence) or hurt performance.
-\item Devised and prototyped an approach to the separation-logic (Iris) proofs linking the Go code to Mosaic, reducing the proof-to-code ratio by 70\% relative to the prior approach. Used Claude to write the proofs, all machine-checked by Rocq.
 \end{itemize}}
 \cventry{2020--2022}{Master's Research Assistant}{University of Waterloo}{Waterloo, ON}{}{
 \begin{itemize}
@@ -124,7 +124,7 @@ Expected graduation: 06/28; 4.0/4.0 GPA; Advisor: Ji-Yong Shin}
 \end{itemize}}
 \cventry{2014--2018}{Undergraduate Researcher}{New York University}{New York, NY}{}{
 \begin{itemize}
-\item Built a Spectre-based attack that exploits speculative execution in modern CPU architectures to reveal a program's address-space layout, defeating ASLR and re-enabling attacks such as return-oriented programming; senior honors thesis.
+\item Built a Spectre-based side-channel attack that exploits speculative execution in modern CPU architectures to reveal a program's address-space layout, defeating ASLR and re-enabling attacks such as return-oriented programming; senior honors thesis.
 \item Implemented and evaluated a new database storage data structure to reduce the latency of accesses concurrent with entry migration; Courant Undergraduate Research Fellow.
 \end{itemize}}
 
@@ -138,8 +138,8 @@ Expected graduation: 06/28; 4.0/4.0 GPA; Advisor: Ji-Yong Shin}
 
 \section{Skills}
 \cvitem{Languages:}{Rocq (Coq), Go, Python, C++, C, Bash}
-\cvitem{Verification:}{Interactive theorem proving (Rocq), state machine refinement, safety, liveness, labeled transition system (LTS), linear temporal logic (LTL), compositional verification}
-\cvitem{Tools:}{Linux, Git, perf, GDB/LLDB, Goose, AWS, Google Cloud, AI-assisted verification}
+\cvitem{Verification:}{Interactive theorem proving (Rocq), state machine refinement, safety, liveness, labeled transition systems (LTS), linear temporal logic (LTL), compositional verification}
+\cvitem{Tools:}{Linux, Git, perf, GDB/LLDB, Goose, AWS, Google Cloud, AI-assisted verification and code review (Claude)}
 
 \section{Additional}
 \cvitem{Talks:}{PLOS '25 (Seoul); New England Systems Verification Day ('24, '25); New England Systems Day ('25, '26)}
